@@ -1,0 +1,13 @@
+{
+  "manifest": "4ef72bd87f209568ed3bda145b1d5160e047cb00a6394421f36a02a8d9b4b819",
+  "epsilon_checkpoint": 10000, "checkpoints": [5000,10000,15000,20000],
+  "selection_seed": 31001, "validation_seeds": [31001,31002,31003], "test_seeds": [41001,41002,41003],
+  "sampler": "DDIM", "steps": 50, "batch": 16,
+  "checkpoint_selection": "lowest validation Ignite probability FID on seed 31001",
+  "adoption": "lower color W1 on at least two paired validation seeds; lower mean pool3 FID; mean texture W1 no more than 1.10 times baseline; mean absolute flat-rate error at most baseline plus 0.02",
+  "color": "mean W1 of image mean R,G,B,R-G,B-G on the 0-255 scale",
+  "texture": "mean W1 of per-image grayscale absolute neighbor differences at average-pooling scales 1,2,4",
+  "flat": "mean within-channel spatial population SD less than 10",
+  "noise_probe_timesteps": [999,979,899,499], "noise_probe_images": 48,
+  "prior_test_use": "The original test set informed the color diagnosis. Final testing is re-evaluation on this set."
+}
